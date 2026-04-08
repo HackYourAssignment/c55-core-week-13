@@ -1,0 +1,47 @@
+name: Weather App CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./task-1
+
+      - name: Run Linter to check for code errors
+        run: npm run lint
+        working-directory: ./task-1
+
+      - name: Run Unit Tests
+        run: npm test
+        working-directory: ./task-1
+
+      - name: Build the React application.
+        run: npm run build
+        working-directory: ./task-1
+
+      - name: Zip the build output folder
+        run: zip -r build.zip dist
+        working-directory: ./task-1
+
+      - name: Upload it as a build artefact.
+        uses: actions/upload-artifact@v5
+        with:
+          path: task-1/build.zip
