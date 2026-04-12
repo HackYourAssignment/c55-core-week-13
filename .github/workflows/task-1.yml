@@ -10,30 +10,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-name: Checkout code
+      - name: Checkout code
         uses: actions/checkout@v4
 
-name: Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
-name: Install dependencies
+      - name: Install dependencies
         run: npm install
 
-name: Run Linter
+      - name: Run Linter
         run: npm run lint
 
-name: Run Tests
+      - name: Run Tests
         run: npm test -- --watchAll=false
 
-name: Build project
+      - name: Build project
         run: npm run build
 
-name: Zip build folder
+      - name: Zip build folder
         run: zip -r dist.zip dist
 
-name: Upload artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: build-artifact
